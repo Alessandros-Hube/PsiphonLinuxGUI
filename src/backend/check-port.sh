@@ -8,7 +8,7 @@ check_port() {
     local pid process result
 
     # Method 1: lsof
-    pid=$(lsof -ti tcp:$HTTP_PORT 2>/dev/null | head -1)
+    pid=$(lsof -ti tcp:$HTTP_PORT -sTCP:LISTEN 2>/dev/null | head -1)
 
     if [ -n "$pid" ]; then
         process=$(ps -p "$pid" -o comm= 2>/dev/null)
